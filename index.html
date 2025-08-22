@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio Blog</title>
+  <style>
+    :root {
+      --mint: #b5e2d3;
+      --blush: #f6c6c7;
+      --beige: #f2e2c4;
+      --peach: #fdd9b5;
+      --blue: #a4c6eb;
+      --text: #3a3a3a;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--beige);
+      color: var(--text);
+    }
+
+    header {
+      background-color: var(--mint);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: var(--text);
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      background-color: var(--peach);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: var(--blush);
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: var(--mint);
+      color: var(--text);
+      margin-top: 2rem;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-bottom: 1rem;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Portfolio Blog</h1>
+    <nav>
+      <a href="#" onclick="showSection('photography')">Photography</a>
+      <a href="#" onclick="showSection('coding')">Coding Projects</a>
+      <a href="#" onclick="showSection('data')">Data Analysis</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="photography" class="active">
+      <h2>Photography</h2>
+      <div class="photo-grid">
+        <!-- Add your photos below -->
+        <img src="your-photo1.jpg" alt="Sample Photo 1" />
+        <img src="your-photo2.jpg" alt="Sample Photo 2" />
+        <img src="your-photo3.jpg" alt="Sample Photo 3" />
+      </div>
+    </section>
+
+    <section id="coding">
+      <h2>Coding Projects</h2>
+      <div class="card">
+        <h3>Project Name</h3>
+        <p>Description of your project. What it does, what technologies you used, and why it’s awesome.</p>
+        <a href="#" target="_blank">View on GitHub</a>
+      </div>
+      <!-- Add more project cards as needed -->
+    </section>
+
+    <section id="data">
+      <h2>Data Analysis</h2>
+      <div class="card">
+        <h3>Analysis Title</h3>
+        <p>Explain your dataset, analysis process, and insights. Include links or visuals if needed.</p>
+        <a href="#" target="_blank">View Notebook or Report</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Your Name. Connect on <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>.
+  </footer>
+
+  <script>
+    function showSection(sectionId) {
+      const sections = document.querySelectorAll("main section");
+      sections.forEach(section => {
+        section.classList.remove("active");
+      });
+      document.getElementById(sectionId).classList.add("active");
+    }
+  </script>
+</body>
+</html>
